@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity Falls: Conspirația Criptată</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg-color: #0a0a0a;
+            --container-bg-color: rgba(30, 30, 30, 0.9);
+            --text-color: #e0e0e0;
+            --accent-color: #00ff00;
+            --button-color: #006400;
+            --button-hover-color: #008000;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--main-bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle, rgba(0,255,0,0.1) 1px, transparent 1px),
+                radial-gradient(circle, rgba(0,255,0,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+        }
+        #game-container {
+            background-color: var(--container-bg-color);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+        #game-container:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+        h1 {
+            font-family: 'Special Elite', cursive;
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+        #dialog-box {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+        #dialog-box:hover {
+            transform: scale(1.02);
+        }
+        #character-image {
+            width: 80px;
+            height: 80px;
+            margin-right: 20px;
+            border-radius: 5px;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        #character-image:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+        #message-box {
+            flex-grow: 1;
+            font-size: 1.1em;
+            color: #c0c0c0;
+        }
+        #input-area {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid var(--accent-color);
+            border-radius: 4px;
+            color: var(--accent-color);
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+        button {
+            padding: 10px 20px;
+            background-color: var(--button-color);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background-color: var(--button-hover-color);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        #cipher-wheel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(0,255,0,0.2)" stroke-width="2"/><path d="M50 5 L50 95 M5 50 L95 50" stroke="rgba(0,255,0,0.2)" stroke-width="2"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+            z-index: -1;
+            animation: rotate 60s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        #ending-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #ending-message {
+            font-size: 2em;
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 20px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        #restart-button {
+            font-size: 1.2em;
+            padding: 15px 30px;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        #level-indicator {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.9em;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="level-indicator">Nivel: <span id="current-level">1</span>/3</div>
+        <h1>Gravity Falls: Conspirația Criptată</h1>
+        <div id="dialog-box">
+            <img id="character-image" src="/images/dipper.jpg" alt="Character">
+            <div id="message-box"></div>
+        </div>
+        <button onclick="nextDialog()">Continuă</button>
+        <div id="input-area" style="display: none;">
+            <input type="text" id="user-input" placeholder="Introdu soluția...">
+            <button onclick="checkAnswer()">Verifică</button>
+        </div>
+    </div>
+    <div id="cipher-wheel"></div>
+    <div id="ending-screen">
+        <div id="ending-message"></div>
+        <button id="restart-button" onclick="restartGame()">Reîncepe Jocul</button>
+    </div>
+
+    <script>
+        const characters = {
+            dipper: "/images/dipper.jpg",
+            mabel: "/images/mabel.jpg",
+            stan: "/images/stan.jpg",
+            soos: "/images/soos.jpg"
+        };
+
+        const levels = [
+            {
+                dialogs: [
+                    { character: "dipper", text: "Dipper: Am interceptat un mesaj criptat. Trebuie să-l descifrăm înainte să fie prea târziu." },
+                    { character: "mabel", text: "Mabel: Pare să fie un cod Caesar. Cheia ar putea fi ascunsă în pattern-ul cifrelor." },
+                    { character: "dipper", text: "Dipper: Mesaj criptat: SULPXO QLYHO GHVFLIUDW" },
+                    { character: "stan", text: "Stan: Fiecare literă e deplasată cu un număr fix. Găsiți deplasarea corectă." }
+                ],
+                answer: "primul nivel descifrat",
+                success: "Dipper: Excelent! Ai spart primul nivel de securitate.",
+                failure: "Stan: Incorect. Analizează mai atent pattern-ul de deplasare al literelor."
+            },
+            {
+                dialogs: [
+                    { character: "dipper", text: "Dipper: Al doilea nivel de securitate folosește un cod numeric." },
+                    { character: "mabel", text: "Mabel: Secvența cifrată: 78 73 86 69 76 85 76 32 68 79 73 32 65 83 67 73 73" },
+                    { character: "soos", text: "Soos: Pare familiar... Ca un tabel pe care l-am văzut cândva în manualul de computere." }
+                ],
+                answer: "nivelul doi ascii",
+                success: "Mabel: Impresionant! Ai decodificat cu succes mesajul ASCII.",
+                failure: "Soos: Aproape. Încearcă să convertești fiecare număr într-un caracter folosind standardul ASCII."
+            },
+            {
+                dialogs: [
+                    { character: "stan", text: "Stan: Ultima linie de apărare. E un cod pe care l-am mai văzut în cercurile oculte." },
+                    { character: "dipper", text: "Dipper: Mesaj final criptat: YROO V-Z RMGLIB" },
+                    { character: "mabel", text: "Mabel: E un cifru de substituție. Fiecare literă e înlocuită cu opusul ei în alfabet." }
+                ],
+                answer: "bill s-a intors",
+                success: "Toți: Oh nu... Bill s-a întors!",
+                failure: "Mabel: Mai încearcă. Gândește-te la fiecare literă ca fiind oglindită în alfabet."
+            }
+        ];
+
+        let currentLevel = 0;
+        let currentDialog = 0;
+
+        function updateMessage(message, character) {
+            const messageBox = document.getElementById('message-box');
+            const characterImage = document.getElementById('character-image');
+            
+            messageBox.style.opacity = 0;
+            characterImage.style.opacity = 0;
+            
+            setTimeout(() => {
+                messageBox.innerText = message;
+                characterImage.src = characters[character];
+                messageBox.style.opacity = 1;
+                characterImage.style.opacity = 1;
+            }, 300);
+        }
+
+        function nextDialog() {
+            if (currentDialog < levels[currentLevel].dialogs.length) {
+                const dialog = levels[currentLevel].dialogs[currentDialog];
+                updateMessage(dialog.text, dialog.character);
+                currentDialog++;
+            } else {
+                document.getElementById('input-area').style.display = 'flex';
+                document.querySelector('button').style.display = 'none';
+            }
+        }
+
+        function checkAnswer() {
+            const userInput = document.getElementById('user-input').value.toLowerCase();
+            if (userInput === levels[currentLevel].answer) {
+                updateMessage(levels[currentLevel].success, "dipper");
+                currentLevel++;
+                currentDialog = 0;
+                document.getElementById('current-level').textContent = currentLevel + 1;
+                if (currentLevel < levels.length) {
+                    setTimeout(() => {
+                        document.getElementById('input-area').style.display = 'none';
+                        document.querySelector('button').style.display = 'inline-block';
+                        nextDialog();
+                    }, 2000);
+                } else {
+                    showEndingScreen();
+                }
+            } else {
+                updateMessage(levels[currentLevel].failure, "stan");
+            }
+            document.getElementById('user-input').value = '';
+        }
+
+        function showEndingScreen() {
+            document.getElementById('ending-screen').style.display = 'flex';
+            document.getElementById('ending-message').innerText = "Conspirația a fost dezvăluită. Bill s-a întors, iar Gravity Falls e în pericol. Povestea continuă...";
+            document.getElementById('ending-screen').classList.add('fade-in');
+        }
+
+        function restartGame() {
+            currentLevel = 0;
+            currentDialog = 0;
+            document.getElementById('ending-screen').style.display = 'none';
+            document.getElementById('current-level').textContent = 1;
+            nextDialog();
+        }
+
+        nextDialog();
+    </script>
+</body>
+</html>

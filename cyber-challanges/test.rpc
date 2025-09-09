@@ -1,0 +1,6 @@
+scrie 'N = '
+citeste n
+
+pentru i <- 1, n repeta
+    scrie i
+sf
